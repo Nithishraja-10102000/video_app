@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Sign in - Video App</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="auth-card">
+    <h2>Sign in</h2>
+    <input id="email" type="email" placeholder="Email" />
+    <input id="password" type="password" placeholder="Password" />
+    <button id="btnLogin">Sign in</button>
+    <p>Don't have an account? <a href="/signup.html">Sign up</a></p>
+    <div id="authMsg" class="muted"></div>
+  </main>
+
+  <script src="/auth.js"></script>
+  <script>
+    // page-specific: login button
+    document.getElementById("btnLogin").addEventListener("click", () => {
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      auth.login(email, password);
+    });
+  </script>
+</body>
+</html>

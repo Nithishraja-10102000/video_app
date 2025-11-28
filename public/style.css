@@ -1,0 +1,88 @@
+/* Basic modern responsive UI */
+:root {
+  --bg1: #6a6aff;
+  --bg2: #8f8fff;
+  --card: rgba(255,255,255,0.95);
+  --muted: #666;
+  --danger: #ff4444;
+}
+
+*{box-sizing:border-box}
+body {
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(135deg,var(--bg1),var(--bg2));
+  min-height: 100vh;
+  color: #111;
+}
+
+/* Topbar */
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 20px;
+  color:#fff;
+}
+
+/* containers */
+.container { max-width:1100px; margin:18px auto; padding:0 16px; }
+.container.narrow { max-width:760px; }
+.container.wide { max-width:1200px; }
+
+.card {
+  background: var(--card);
+  padding:20px;
+  border-radius:12px;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.16);
+}
+
+/* auth */
+.auth-card {
+  max-width:420px;
+  margin:80px auto;
+  background:var(--card);
+  padding:22px;
+  border-radius:12px;
+  text-align:center;
+}
+.auth-card input { width:100%; padding:10px; margin:8px 0; border-radius:8px; border:1px solid #ddd; }
+.auth-card button { width:100%; padding:10px; margin-top:8px; border-radius:8px; border:none; background:#4a4aff; color:#fff; font-weight:600; }
+
+/* buttons */
+.btn { padding:8px 12px; border-radius:8px; border:none; cursor:pointer; }
+.btn.primary { background:#4a4aff; color:#fff; }
+.btn.small { padding:6px 8px; font-size:13px; }
+.btn.outline { background:transparent; border:1px solid rgba(0,0,0,0.08); color:#333; }
+.btn.danger { background:var(--danger); color:#fff; }
+
+/* join */
+.join-row { display:flex; gap:10px; margin-top:14px; }
+.join-row input { flex:1; padding:10px 12px; border-radius:8px; border:1px solid #ddd; }
+
+/* room layout */
+.grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap:12px;
+  margin-top:12px;
+}
+.tile {
+  border-radius:12px;
+  overflow:hidden;
+  background: rgba(255,255,255,0.06);
+  position:relative;
+  min-height:160px;
+}
+.tile video { width:100%; height:100%; object-fit:cover; display:block; }
+.tile .meta { position:absolute; left:8px; bottom:8px; background: rgba(0,0,0,0.45); padding:6px 8px; color:#fff; border-radius:8px; }
+
+/* controls row */
+.controls-row { display:flex; gap:10px; justify-content:center; margin-top:16px; }
+.muted { color:var(--muted); }
+
+/* responsive */
+@media(max-width:640px) {
+  .join-row { flex-direction:column; }
+  .topbar { padding: 10px; }
+}

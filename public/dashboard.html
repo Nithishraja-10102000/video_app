@@ -1,0 +1,70 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Dashboard - Video App</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Video App</div>
+    <div class="actions">
+      <button id="btnLogout" class="btn small danger">Logout</button>
+    </div>
+  </header>
+
+  <main class="container narrow">
+    <h2>Welcome</h2>
+
+    <div class="card">
+      <button id="create1to1" class="btn primary">Create 1-to-1 Call</button>
+      <button id="createGroup" class="btn">Create Conference Room</button>
+
+      <div class="join-row">
+        <input id="joinRoom" placeholder="Enter Room ID" />
+        <button id="joinBtn" class="btn outline">Join</button>
+      </div>
+
+      <p class="muted">Invite others by sharing the generated link.</p>
+    </div>
+  </main>
+
+  <script src="/auth.js"></script>
+  <script>
+    // protect: verify token
+    (async function() {
+      const ok = await auth.verify();
+      if (!ok) {
+        location.href = "/";
+        return;
+      }
+    })();
+
+    function makeId() {
+      return Math.random().toString(36).substring(2, 10);
+    }
+
+    document.getElementById("create1to1").addEventListener("click", () => {
+      const room = makeId();
+      location.href = `/room.html?room=${room}&mode=private`;
+    });
+
+    document.getElementById("createGroup").addEventListener("click", () => {
+      const room = makeId();
+      location.href = `/room.html?room=${room}&mode=group`;
+    });
+
+    document.getElementById("joinBtn").addEventListener("click", () => {
+      const r = document.getElementById("joinRoom").value.trim();
+      if (!r) return alert("Enter Room ID");
+      location.href = `/room.html?room=${r}&mode=group`;
+    });
+
+    document.getElementById("btnLogout").addEventListener("click", () => {
+      auth.logout();
+      location.href = "/";
+    });
+  </script>
+</body>
+</html>

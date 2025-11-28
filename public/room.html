@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Room - Video App</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Video App</div>
+    <div class="actions">
+      <button id="btnCopy" class="btn small">Copy Invite Link</button>
+      <button id="btnLeave" class="btn small danger">Leave</button>
+    </div>
+  </header>
+
+  <main class="container wide">
+    <div class="room-info">
+      <h3 id="roomTitle">Room</h3>
+      <div class="muted" id="roomMeta"></div>
+    </div>
+
+    <div id="videoGrid" class="grid"></div>
+
+    <div class="controls-row">
+      <button id="toggleMute" class="btn">Mute</button>
+      <button id="toggleVideo" class="btn">Stop Video</button>
+      <button id="shareScreen" class="btn">Share Screen</button>
+    </div>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/auth.js"></script>
+  <script src="/webrtc.js"></script>
+</body>
+</html>
